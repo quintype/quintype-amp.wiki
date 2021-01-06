@@ -28,10 +28,19 @@
 * Connect to Pagebuilder database and edit the values. Like below -
 ```
    general : {
-     amp : {
-      accesstypeKey : "kenklivvinkvnknvknfkv",
-    }
-  }
+     "amp": {
+       "enableSubscriptions": true,
+       "accesstypeKey": "1MMmdsHimbytzjKXYGcv8Xwj",
+       "BridgekeeperAccesstypeIntegrationId": "14",
+       "loginPageUrl": "https://ace-web.qtstage.io/login",
+       "subscriptionPageUrl": "https://ace-web.qtstage.io/subscription",
+       "fallback": {
+           "granted": true,
+           "grantReason": "SUBSCRIBER",
+           "isLoggedIn": true
+       }
+     }
+   }
 ```
 * Check this [documentation](https://github.com/quintype/page-builder/wiki/Mongodb-GUI-(Robo-3T)) to connect to Pagebuilder staging database 
 * Run Tunnelblick
