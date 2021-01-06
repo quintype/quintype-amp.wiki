@@ -1,6 +1,5 @@
 
-
-* The subscriptions object is added inside the feature config as mentioned in the subscriptions documentation. 
+* The subscriptions object is added inside the feature config as mentioned in the subscriptions [documentation](https://developers.quintype.com/quintype-amp/tutorial-subscriptions.html).
 * The values are to be picked up the Pagebuilder config, which are added in database inside general settings -> amp , the subscriptions object somewhat looks like this
 ```subscriptions: {
       services: {
