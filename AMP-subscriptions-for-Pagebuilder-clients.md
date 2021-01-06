@@ -25,7 +25,14 @@
       }
     }
 ```
-* Connect to Pagebuilder database and edit the values.
+* Connect to Pagebuilder database and edit the values. Like below -
+```
+   general : {
+     amp : {
+      accesstypeKey : "kenklivvinkvnknvknfkv",
+    }
+  }
+```
 * Check this [documentation](https://github.com/quintype/page-builder/wiki/Mongodb-GUI-(Robo-3T)) to connect to Pagebuilder staging database 
 * Run Tunnelblick
 * Check the updated configuration here https://pagebuilder.staging.quintype.com/api/v1/accounts/97/config
