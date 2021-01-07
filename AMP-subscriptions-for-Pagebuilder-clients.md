@@ -3,9 +3,9 @@
 * The values are to be picked up the Pagebuilder config, which are added in database inside general settings -> amp , the subscriptions object somewhat looks like this
 ```subscriptions: {
       services: {
-        authorizationUrl: ({story, config}) => `${config[“sketches-host]}/api/access/v1/stories/${story['story-content-id']}/amp-access?key=${get(config.opts, ["additionalConfig", "general", "accesstypeIntegration", "accesstypeKey"], "")}&accesstype_integration_id=${get(config.opts, ["additionalConfig", "general", "accesstypeIntegration", "bridgeKeeperIntegrationId"], "")}&readerId=READER_ID`,
+        authorizationUrl: ({story, config}) => `${config[“sketches-host]}/api/access/v1/stories/${story['story-content-id']}/amp-access?key=${get(config.opts, ["additionalConfig", "general", "amp", "accesstypeKey"], "")}&accesstype_integration_id=${get(config.opts, ["additionalConfig", "general", "amp", "bridgeKeeperIntegrationId"], "")}&readerId=READER_ID`,
         pingbackUrl: ({story, config}) =>
-          `${config[“sketches-host]}/api/access/v1/stories/${story['story-content-id']}/amp-pingback?key=${get(config.opts, ["additionalConfig", "general", "accesstypeIntegration", "accesstypeKey"], '')}&accesstype_integration_id=${get(config.opts, ["additionalConfig", "general", "accesstypeIntegration", "bridgeKeeperIntegrationId"], "")}&readerId=READER_ID`,
+          `${config[“sketches-host]}/api/access/v1/stories/${story['story-content-id']}/amp-pingback?key=${get(config.opts, ["additionalConfig", "general", "amp", "accesstypeKey"], '')}&accesstype_integration_id=${get(config.opts, ["additionalConfig", "general", "amp", "bridgeKeeperIntegrationId"], "")}&readerId=READER_ID`,
         actions: {
           login: ({config}) => `${get(config.opts, ["additionalConfig", "general", "amp", "loginPageUrl"], '')}`,
           subscribe: ({config}) => `${get(config.opts, ["additionalConfig", "general", "amp", "subscriptionPageUrl"], '')}`,
