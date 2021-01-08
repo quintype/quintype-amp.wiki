@@ -2,3 +2,4 @@
 ### [Tester Workflow ](https://github.com/quintype/quintype-amp/wiki/Tester-workflow)
 ### [Amp Subscriptions for PageBuilder Clients](https://github.com/quintype/quintype-amp/wiki/AMP-subscriptions-for-Pagebuilder-clients)
 ### [PageBuilder Integration](https://github.com/quintype/quintype-amp/wiki/Page-Builder-Integration)
+### [How to Test PB integration](https://github.com/quintype/quintype-amp/wiki/How-to-Test-Amp-Library-features-on-Pagebuilder-%3F)
