@@ -29,7 +29,6 @@
 ```
    general : {
      "amp": {
-       "enableSubscriptions": true,
        "accesstypeKey": "1MMmdsHimbytzjKXYGcv8Xwj",
        "BridgekeeperAccesstypeIntegrationId": "14",
        "loginPageUrl": "https://ace-web.qtstage.io/login",
