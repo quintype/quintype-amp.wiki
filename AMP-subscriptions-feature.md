@@ -390,7 +390,7 @@ Response for an anonymous Reader who has read 5 out of 5 free articles. This ren
   "grantReason": "METERING",
   "data" : {
     "isLoggedIn": false,
-    "numberRemaining": 5,
+    "numberRemaining": 0,
     "isLast": true,
   }
 }
@@ -408,7 +408,7 @@ Response for an anonymous Reader who has read 5 out of 5 free articles and is lo
   "grantReason": "METERING",
   "data" : {
     "isLoggedIn": true,
-    "numberRemaining": 5,
+    "numberRemaining": 0,
     "isLast": true,
   }
 }
