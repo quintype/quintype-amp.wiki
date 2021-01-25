@@ -1,14 +1,37 @@
 * Make sure to go through [this](https://github.com/quintype/quintype-amp/wiki/Page-Builder-Integration) before doing the below.  
 * The subscriptions object is added inside the feature config as mentioned in the subscriptions [documentation](https://developers.quintype.com/quintype-amp/tutorial-subscriptions.html).
 * The values are to be picked up the Pagebuilder config, which are added in database inside general settings -> amp , the subscriptions object somewhat looks like this
-```subscriptions: {
+```
+ subscriptions: {
       services: {
-        authorizationUrl: ({story, config}) => `${config[“sketches-host]}/api/access/v1/stories/${story['story-content-id']}/amp-access?key=${get(config.opts, ["additionalConfig", "general", "amp", "accesstypeKey"], "")}&accesstype_integration_id=${get(config.opts, ["additionalConfig", "general", "amp", "bridgeKeeperIntegrationId"], "")}&readerId=READER_ID`,
-        pingbackUrl: ({story, config}) =>
-          `${config[“sketches-host]}/api/access/v1/stories/${story['story-content-id']}/amp-pingback?key=${get(config.opts, ["additionalConfig", "general", "amp", "accesstypeKey"], '')}&accesstype_integration_id=${get(config.opts, ["additionalConfig", "general", "amp", "bridgeKeeperIntegrationId"], "")}&readerId=READER_ID`,
+        authorizationUrl: ({ story, config }) => {
+          const atKey = get(config, ["additionalConfig", "general", "amp", "accesstypeKey"], null);
+          const brkId = get(
+            config,
+            ["additionalConfig", "general", "amp", "BridgekeeperAccesstypeIntegrationId"],
+            null
+          );
+          if (!atKey || !brkId) return null;
+          return `https://ace-web.qtstage.io/api/access/v1/stories/${
+            story["story-content-id"]
+          }/amp-access?key=${atKey}&accesstype_integration_id=${brkId}&readerId=READER_ID`;
+        },
+        pingbackUrl: ({ story, config }) => {
+          const atKey = get(config, ["additionalConfig", "general", "amp", "accesstypeKey"], null);
+          const brkId = get(
+            config,
+            ["additionalConfig", "general", "amp", "BridgekeeperAccesstypeIntegrationId"],
+            null
+          );
+          if (!atKey || !brkId) return null;
+          return `https://ace-web.qtstage.io/api/access/v1/stories/${
+            story["story-content-id"]
+          }/amp-pingback?key=${atKey}&accesstype_integration_id=${brkId}&readerId=READER_ID`;
+        },
         actions: {
-          login: ({config}) => `${get(config.opts, ["additionalConfig", "general", "amp", "loginPageUrl"], '')}`,
-          subscribe: ({config}) => `${get(config.opts, ["additionalConfig", "general", "amp", "subscriptionPageUrl"], '')}`,
+          login: ({ config }) => `${get(config, ["additionalConfig", "general", "amp", "loginPageUrl"], null)}`,
+          subscribe: ({ config }) =>
+            `${get(config, ["additionalConfig", "general", "amp", "subscriptionPageUrl"], null)}`
         }
       },
       score: {
@@ -17,10 +40,12 @@
       },
       fallbackEntitlement: {
         source: "fallback",
-        granted: ({config}) => `${get(config.opts, ["additionalConfig", "general", "amp", "fallback", "granted"], '')}`,
-        grantReason: ({config}) => `${get(config.opts, ["additionalConfig", "general", "amp", "fallback", "grantReason"], '')}`,
+        granted: ({ config }) => `${get(config, ["additionalConfig", "general", "amp", "fallback", "granted"], false)}`,
+        grantReason: ({ config }) =>
+          `${get(config, ["additionalConfig", "general", "amp", "fallback", "grantReason"], "")}`,
         data: {
-          isLoggedIn: ({config}) => `${get(config.opts, ["additionalConfig", "general", "amp", "fallback", "isLoggedIn"], '')}`,
+          isLoggedIn: ({ config }) =>
+            `${get(config, ["additionalConfig", "general", "amp", "fallback", "isLoggedIn"], "")}`
         }
       }
     }
