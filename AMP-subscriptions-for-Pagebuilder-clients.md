@@ -5,10 +5,10 @@
  subscriptions: {
       services: {
         authorizationUrl: ({ story, config }) => {
-          const atKey = get(config, ["additionalConfig", "general", "amp", "accesstypeKey"], null);
+          const atKey = get(config, ["additionalConfig", "general", "accesstypeIntegration", "accesstypeKey"], null);
           const brkId = get(
             config,
-            ["additionalConfig", "general", "amp", "BridgekeeperAccesstypeIntegrationId"],
+            ["additionalConfig", "general", ""accesstypeIntegration"", "bridgeKeeperIntegrationId"],
             null
           );
           if (!atKey || !brkId) return null;
@@ -17,10 +17,10 @@
           }/amp-access?key=${atKey}&accesstype_integration_id=${brkId}&readerId=READER_ID`;
         },
         pingbackUrl: ({ story, config }) => {
-          const atKey = get(config, ["additionalConfig", "general", "amp", "accesstypeKey"], null);
+          const atKey = get(config, ["additionalConfig", "general", ""accesstypeIntegration"", "accesstypeKey"], null);
           const brkId = get(
             config,
-            ["additionalConfig", "general", "amp", "BridgekeeperAccesstypeIntegrationId"],
+            ["additionalConfig", "general", ""accesstypeIntegration"", "bridgeKeeperIntegrationId"],
             null
           );
           if (!atKey || !brkId) return null;
@@ -50,14 +50,14 @@
       }
     }
 ```
-* Connect to Pagebuilder database and edit the values. Like below - 
+* Open Pagebuilder account in the frontend, switch the toggle for enabling Accesstype and add accesstype key and bridgekeeper Integration Id which are inside general settings -> manage -> accesstypeIntegration. 
+
+* Connect to Pagebuilder database and edit the values like below - 
 Note: `loginPageUrl` and `subscriptionPageUrl` are mandatory. 
 
 ```
    general : {
      "amp": {
-       "accesstypeKey": "1MMmdsHimbytzjKXYGcv8Xwj",
-       "BridgekeeperAccesstypeIntegrationId": "14",
        "loginPageUrl": "https://ace-web.qtstage.io/login",
        "subscriptionPageUrl": "https://ace-web.qtstage.io/subscription",
        "fallback": {
