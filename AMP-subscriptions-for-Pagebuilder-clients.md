@@ -71,4 +71,5 @@ Note: `loginPageUrl` and `subscriptionPageUrl` are mandatory.
 * Check this [documentation](https://github.com/quintype/page-builder/wiki/Mongodb-GUI-(Robo-3T)) to connect to Pagebuilder staging database 
 * Run Tunnelblick
 * Check the updated configuration here https://pagebuilder.staging.quintype.com/api/v1/accounts/97/config
+* Update the cards to visible when hard paywall is shown in [here](https://ace.staging.quintype.com/settings/configure/access-levels). 
 * Open the frontend and see the feature reflected. 
