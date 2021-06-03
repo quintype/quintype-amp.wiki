@@ -12,7 +12,7 @@ Release Notes
 ### @quintype/framework enhancement Release
 |_Github_id_|_Feature/Defect_|_Description_|_Toggle ON/OFF/NA_|_Automation_|QA Sign-off|DoD|Config Required|
 |---------|--------|--------------|---------|----------|----------|----------|----------|
-|[#424](https://github.com/quintype/ace-planning/issues/424)|Fix for firing the GA on the 1st story when the infinite scroll is enabled on amp story pages|NA|NA|NA|Yes|Yes|No|
+|[#424](https://github.com/quintype/ace-planning/issues/424)|Fixing for firing the GA via GTM on the 1st story when the infinite scroll is enabled on amp story pages|NA|NA|NA|Yes|Yes|No|
 
 
 
