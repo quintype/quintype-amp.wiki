@@ -4,7 +4,7 @@ Release Notes
 
 | Sno |Date| Library |version|
 |-----|----|----------------|---------|
-| 1 | 23-06-2021 | @quintype/amp  | v4.16.6|
+| 1 | 23-06-2021 | @quintype/amp  | v2.4.5|
 
 
 
